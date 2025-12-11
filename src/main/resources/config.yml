@@ -1,0 +1,106 @@
+# ResourceWorldReset Configuration
+# Von zfzfg
+
+# Welten-Einstellungen
+world:
+  # Name der Ressourcenwelt die zurückgesetzt werden soll
+  name: "rworld"
+  # Welt in die Spieler teleportiert werden beim Reset
+  spawn-world: "world"
+  # Soll beim Betreten der Welt eine Warnung angezeigt werden wenn Reset nahe ist?
+  warn-on-join: true
+  # Ab wieviel Minuten vor Reset soll die Warnung beim Betreten angezeigt werden?
+  warn-on-join-threshold: 10
+
+# Reset-Einstellungen
+reset:
+  # Interval zwischen Resets in Sekunden (604800 = 7 Tage)
+  # Andere Beispiele: 3600 = 1 Stunde, 86400 = 1 Tag, 259200 = 3 Tage
+  interval-seconds: 604800
+  
+  # Automatisch beim Server-Start planen falls kein Reset geplant ist?
+  auto-schedule-on-start: true
+  
+  # Warnung-Zeiten in Minuten vor dem Reset
+  warnings:
+    - 30
+    - 15
+    - 10
+    - 5
+    - 3
+    - 1
+  
+  # Commands die nach dem Reset ausgeführt werden sollen
+  post-reset-commands:
+    - "mv list"
+    - "say [RWorld-Reset] Validierung: Welt {world} sollte geladen sein."
+    # Weitere Commands können hier hinzugefügt werden (z.B. für Permissions, Spawns, etc.)
+    # Platzhalter: {world} = Weltname
+    # Beispiel: "spawn set {world} 0 100 0"
+
+# Multiverse Einstellungen
+multiverse:
+  # Soll Multiverse-Core für den Reset verwendet werden?
+  enabled: true
+  # Verzögerung zwischen den Befehlen in Ticks (20 ticks = 1 Sekunde)
+  command-delay: 120
+
+# Nachrichten Einstellungen
+messages:
+  # Prefix für alle Nachrichten
+  prefix: "&8[&6RWorld-Reset&8]&r"
+  
+  # Verschiedene Nachrichten
+  world-reset-starting: "&c&lDie Ressourcenwelt wird JETZT zurückgesetzt!"
+  world-reset-complete: "&a&lDie Ressourcenwelt wurde erfolgreich zurückgesetzt!"
+  player-teleported: "&aDu wurdest zum Spawn teleportiert!"
+  next-reset-in: "&7Die Ressourcenwelt wird in &e{time} &7zurückgesetzt!"
+  reset-scheduled: "&aDer nächste Reset wurde geplant für: &e{time}"
+  reset-cancelled: "&cAutomatischer Reset wurde deaktiviert!"
+  manual-reset-started: "&eStarte manuellen Reset..."
+  
+  # Warnungen
+  warning-message: "&eDie Ressourcenwelt wird in &c{minutes} &ezurückgesetzt!"
+  warning-message-singular: "&c&lACHTUNG! &eDie Ressourcenwelt wird in &c1 Minute &ezurückgesetzt!"
+  warning-leave-world: "&eVerlasst bitte die Welt {world}!"
+  warning-save-items: "&7Sichere deine Items rechtzeitig!"
+  
+  # Join-Warnung
+  join-warning: "&c&lWARNUNG: &eDiese Welt wird in &c{time} &ezurückgesetzt!"
+  
+  # Titel
+  title-reset-1min: "&c&lRESET IN 1 MINUTE"
+  subtitle-reset-1min: "&eBitte verlasse die Ressourcenwelt!"
+  title-reset-minutes: "&eReset in {minutes} Minuten"
+  subtitle-reset-minutes: "&7Sichere deine Items!"
+
+# Sound-Einstellungen
+sounds:
+  # Sollen Sounds abgespielt werden?
+  enabled: true
+  
+  # Sound bei 1-Minuten Warnung
+  one-minute-warning:
+    sound: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 0.5
+  
+  # Sound bei anderen Warnungen
+  warning:
+    sound: "BLOCK_NOTE_BLOCK_HAT"
+    volume: 0.8
+    pitch: 1.0
+
+# Titel-Einstellungen
+titles:
+  # Sollen Titel angezeigt werden?
+  enabled: true
+  
+  # Titel-Dauer für 1-Minute Warnung (in Ticks, 20 ticks = 1 Sekunde)
+  one-minute-duration: 100
+  
+  # Titel-Dauer für andere Warnungen
+  warning-duration: 60
+
+# Debug-Modus (zeigt zusätzliche Informationen in der Konsole)
+debug: true

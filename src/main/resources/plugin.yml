@@ -1,0 +1,37 @@
+name: ResourceWorldReset
+version: '1.0.1'
+main: de.zfzfg.resourceworldreset.ResourceWorldReset
+api-version: 1.20
+author: zfzfg
+description: Automatisches Reset-System für Ressourcenwelten
+website: https://github.com/zfzfg
+softdepend: [Multiverse-Core]
+
+commands:
+  rworldreset:
+    description: Verwalte Ressourcenwelt-Resets
+    usage: /<command> [now|schedule|cancel|info]
+    permission: rworld.admin
+    aliases: [rwr, resetworld]
+  nextreset:
+    description: Zeige Zeit bis zum nächsten Reset
+    usage: /<command>
+    permission: rworld.info
+    aliases: [nextwr, whenreset]
+
+permissions:
+  rworld.*:
+    description: Gibt alle RWorld Permissions
+    children:
+      rworld.admin: true
+      rworld.notify: true
+      rworld.info: true
+  rworld.admin:
+    description: Zugriff auf Admin-Befehle
+    default: op
+  rworld.notify:
+    description: Erhält Reset-Warnungen global
+    default: false
+  rworld.info:
+    description: Kann Zeit bis zum nächsten Reset sehen
+    default: true
